@@ -27,7 +27,7 @@ Urban public transit operators adopting electric bus fleets face interconnected 
 
 This repository delivers both a **full-stack Python/SQLite/Flask MIS application** and a **zero-backend static browser demonstration** (`demo/`) ready for free GitHub Pages hosting.
 
-> **Live Demo Status**: GitHub Pages deployment is prepared via [`.github/workflows/pages.yml`](.github/workflows/pages.yml) (`demo/`). A live GitHub Pages URL will be added here once the repository is published and verified.
+> **Live Interactive Demo (GitHub Pages)**: **[Launch Static Dashboard](https://sharathbabu-k.github.io/electric-bus-fleet-operations-analytics/)** — runs directly in your browser from pre-exported synthetic JSON snapshots with zero backend setup.
 
 ---
 
