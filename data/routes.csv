@@ -1,0 +1,13 @@
+route_id,route_name,corridor,distance_km,avg_trips_day,traffic_factor
+R-101,Broadway - Tambaram,GST Road,28.5,8,1.18
+R-102,Central - Adyar,OMR/ECR,16.0,12,1.12
+R-103,Perambur - Anna Nagar,Inner Ring,12.5,14,1.08
+R-104,Vyasarpadi - Guindy,Central-South,21.0,10,1.22
+R-105,Chromepet - T. Nagar,Mount Road,19.5,10,1.15
+R-106,Tambaram - Velachery,Velachery Main,15.0,12,1.1
+R-107,Adyar - Sholinganallur,OMR IT Corridor,18.0,11,1.06
+R-108,Perambur - Koyambedu,North-West,14.5,12,1.14
+R-109,Guindy - Poonamallee,West Trunk,22.0,9,1.16
+R-110,T. Nagar - Thiruvanmiyur,South Urban,11.5,14,1.09
+R-111,Central - Ennore,North Coastal,24.0,8,1.13
+R-112,Tambaram - Kelambakkam,Suburban,26.5,8,1.05

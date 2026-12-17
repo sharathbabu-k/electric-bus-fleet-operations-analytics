@@ -1,0 +1,39 @@
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Secrets & environment variables
+.env
+.env.*
+*.pem
+*.key
+*.crt
+secrets.*
+credentials.*
+
+# Logs & temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+*~
+logs/
+
+# Internal workspace planning & checklist docs (kept local)
+project_plan.md
+PUBLICATION_CHECKLIST.md
+
+# OS & editor artifacts
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+.DS_Store
+.vscode/
+.idea/

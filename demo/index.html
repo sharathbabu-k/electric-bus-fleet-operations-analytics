@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Bus Fleet Operations Analytics | Static Live Demo</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">⚡</div>
+        <div>
+          <h1>E-Bus Ops</h1>
+          <span class="badge-synthetic">100% SYNTHETIC DATA</span>
+          <span class="badge-static">STATIC DEMO</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Dashboard sections">
+        <button class="nav-item active" data-tab="overview">Executive Overview</button>
+        <button class="nav-item" data-tab="availability">Availability &amp; Utilisation</button>
+        <button class="nav-item" data-tab="battery">Battery &amp; Charging</button>
+        <button class="nav-item" data-tab="routes">Route Performance</button>
+        <button class="nav-item" data-tab="maintenance">Maintenance &amp; Breakdowns</button>
+        <button class="nav-item" data-tab="mis">Daily MIS Reporting</button>
+        <button class="nav-item" data-tab="alerts">Operational Alerts</button>
+        <button class="nav-item" data-tab="vehicle">Vehicle Performance</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="themeToggle" class="btn btn-secondary btn-full">🌙 Dark Mode</button>
+        <p class="disclaimer">GitHub Pages Static Demo powered by pre-exported synthetic JSON (100 buses &bull; 90 days). No backend server required.</p>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="synthetic-strip">
+        <strong>GitHub Pages Static Demo (100% Synthetic Data):</strong> Client-side analytics running directly in your browser from exported SQLite snapshots (100 buses &bull; 90 days).
+      </div>
+
+      <!-- Top Filter Bar -->
+      <header class="filter-bar">
+        <div class="filter-group">
+          <label for="startDate">From</label>
+          <input type="date" id="startDate" />
+        </div>
+        <div class="filter-group">
+          <label for="endDate">To</label>
+          <input type="date" id="endDate" />
+        </div>
+        <div class="filter-group">
+          <label for="depotFilter">Depot</label>
+          <select id="depotFilter"><option value="ALL">All Depots</option></select>
+        </div>
+        <div class="filter-group">
+          <label for="routeFilter">Route</label>
+          <select id="routeFilter"><option value="ALL">All Routes</option></select>
+        </div>
+        <div class="filter-group">
+          <label for="busFilter">Vehicle</label>
+          <select id="busFilter"><option value="ALL">All 100 Buses</option></select>
+        </div>
+        <div class="filter-group">
+          <label for="exportType">CSV Report</label>
+          <select id="exportType">
+            <option value="operations">Operations Log</option>
+            <option value="mis">Daily MIS</option>
+            <option value="maintenance">Maintenance</option>
+            <option value="charging">Charging Sessions</option>
+          </select>
+        </div>
+        <div class="filter-actions">
+          <button id="resetFilters" class="btn btn-secondary">Reset</button>
+          <button id="downloadCsv" class="btn btn-primary">⬇ Export CSV</button>
+        </div>
+      </header>
+
+      <div id="statusBanner" class="status-banner hidden" role="status"></div>
+
+      <!-- Tab: Executive Overview -->
+      <section id="tab-overview" class="tab-panel active">
+        <div class="section-header">
+          <h2>Executive Operations Overview</h2>
+          <span class="subtitle">Fleet-wide availability, kilometres operated, energy intensity, and service reliability</span>
+        </div>
+        <div class="kpi-grid" id="overview-kpis"></div>
+        <div class="chart-grid-2">
+          <div class="card">
+            <h3>Scheduled vs Actual Kilometres (Daily)</h3>
+            <canvas id="chartKmTrend"></canvas>
+          </div>
+          <div class="card">
+            <h3>Fleet Status Distribution</h3>
+            <canvas id="chartStatusDist"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: Availability & Utilisation -->
+      <section id="tab-availability" class="tab-panel">
+        <div class="section-header">
+          <h2>Fleet Availability &amp; Utilisation</h2>
+          <span class="subtitle">Depot-wise shed-out performance and daily vehicle status mix</span>
+        </div>
+        <div class="chart-grid-2">
+          <div class="card">
+            <h3>Depot Availability &amp; KM Utilisation (%)</h3>
+            <canvas id="chartDepotAvail"></canvas>
+          </div>
+          <div class="card">
+            <h3>Daily Fleet Status Mix</h3>
+            <canvas id="chartDailyStatus"></canvas>
+          </div>
+        </div>
+        <div class="card table-card">
+          <h3>Depot Performance Summary</h3>
+          <div class="table-wrap"><table id="tableDepotAvail"></table></div>
+        </div>
+      </section>
+
+      <!-- Tab: Battery & Charging -->
+      <section id="tab-battery" class="tab-panel">
+        <div class="section-header">
+          <h2>Battery &amp; Charging Analytics</h2>
+          <span class="subtitle">State of Charge (SoC) health, AC/DC charging sessions, and energy cost</span>
+        </div>
+        <div class="kpi-grid" id="battery-kpis"></div>
+        <div class="chart-grid-2">
+          <div class="card">
+            <h3>Daily Energy Consumption (kWh)</h3>
+            <canvas id="chartEnergyTrend"></canvas>
+          </div>
+          <div class="card">
+            <h3>Charging Sessions by Type &amp; Window</h3>
+            <canvas id="chartChargingType"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: Route Performance -->
+      <section id="tab-routes" class="tab-panel">
+        <div class="section-header">
+          <h2>Route Performance</h2>
+          <span class="subtitle">Corridor-level trip completion, energy intensity (kWh/km), and on-time performance</span>
+        </div>
+        <div class="card">
+          <h3>Route Energy Intensity (kWh/km)</h3>
+          <canvas id="chartRouteEff"></canvas>
+        </div>
+        <div class="card table-card">
+          <h3>Route Operations Table</h3>
+          <div class="table-wrap"><table id="tableRoutes"></table></div>
+        </div>
+      </section>
+
+      <!-- Tab: Maintenance & Breakdowns -->
+      <section id="tab-maintenance" class="tab-panel">
+        <div class="section-header">
+          <h2>Maintenance &amp; Breakdown Analysis</h2>
+          <span class="subtitle">Component failure frequency, downtime hours, and repair cost drivers</span>
+        </div>
+        <div class="chart-grid-2">
+          <div class="card">
+            <h3>Incidents by Component</h3>
+            <canvas id="chartMaintComp"></canvas>
+          </div>
+          <div class="card">
+            <h3>Incidents by Severity</h3>
+            <canvas id="chartMaintSev"></canvas>
+          </div>
+        </div>
+        <div class="card table-card">
+          <h3>Recent Maintenance &amp; Breakdown Log</h3>
+          <div class="table-wrap"><table id="tableMaint"></table></div>
+        </div>
+      </section>
+
+      <!-- Tab: Daily MIS Reporting -->
+      <section id="tab-mis" class="tab-panel">
+        <div class="section-header">
+          <h2>Daily MIS Reporting</h2>
+          <span class="subtitle">Depot-level daily management information system summary (latest 200 rows)</span>
+        </div>
+        <div class="card table-card">
+          <div class="table-wrap"><table id="tableMis"></table></div>
+        </div>
+      </section>
+
+      <!-- Tab: Operational Alerts -->
+      <section id="tab-alerts" class="tab-panel">
+        <div class="section-header">
+          <h2>Operational Alerts</h2>
+          <span class="subtitle">Critical breakdowns, charging holds, low SoC (&lt;20%), high downtime (&ge;4h), and missed trip exceptions</span>
+        </div>
+        <div class="card table-card">
+          <div class="table-wrap"><table id="tableAlerts"></table></div>
+        </div>
+      </section>
+
+      <!-- Tab: Individual Vehicle Performance -->
+      <section id="tab-vehicle" class="tab-panel">
+        <div class="section-header vehicle-header">
+          <div>
+            <h2>Individual Vehicle Performance</h2>
+            <span class="subtitle">Inspect filtered operational history for any bus (respects From/To date filters)</span>
+          </div>
+          <div class="filter-group">
+            <label for="vehicleTabSelect">Select Bus</label>
+            <select id="vehicleTabSelect"></select>
+          </div>
+        </div>
+        <div class="kpi-grid" id="vehicle-kpis"></div>
+        <div class="card table-card">
+          <h3>Filtered Vehicle Operational Log (<span id="selectedBusLabel">EB-001</span>)</h3>
+          <div class="table-wrap"><table id="tableVehicle"></table></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/static_dashboard.js"></script>
+</body>
+</html>

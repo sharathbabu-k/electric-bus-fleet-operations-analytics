@@ -1,0 +1,6 @@
+depot_id,depot_name,zone,chargers_ac,chargers_dc
+DEP-01,Perambur Depot (Synthetic),North,12,4
+DEP-02,Vyasarpadi Depot (Synthetic),North,10,4
+DEP-03,Adyar Depot (Synthetic),South,12,5
+DEP-04,Tambaram Depot (Synthetic),South,14,5
+DEP-05,Chromepet Depot (Synthetic),Central,10,4
